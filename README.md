@@ -129,24 +129,39 @@ To automate HybISS protocol with MiSA, we integrate the MiSA with a selector val
 install [pycromanager](https://pycro-manager.readthedocs.io/en/latest/index.html) for micro-manager, [pymobus](https://pypi.org/project/pymodbus/) for Thermoplate, and [pytest](https://pypi.org/project/pytest/).
 
 
-### Sequece file format
-"P01,200u,400u,0.16;0.022;0.1" are respectively [Valve position],[parameter1&mode],[parameter2&unit],[P,I,D parameters].
+### Sequence file format
 
--　[parameter1&mode] The parameter1 is an integer number for the condition. The mode can be p, u, a, or c, which respectively stand for Pa, uL/min, acquisition, or Celsius, respectively.  
-50p means 50Pa. 50u meands 50uL/min. 0a means acquire images (specify MDA and position files in advance),500c means 50.0 celsius.   
--　[parameter2&unit]: The parameter2 is an integer number for a stop condition. The unit can be u or s, which mean uL or seconds.  
--　[P,I,D parameters]: The P,I,D parameters are paramters for PID control.  
--　[stability watchdog] (optional, requires the P,I,D field to be present): "\<a|l\>\<tolerance\>per[,\<duration\>s]". Only applies to 'u' mode steps. 'a' aborts the sequence (closes valves, stops PID, pops up a message) if the flow rate stays outside +/-tolerance% of the setpoint for longer than duration seconds; 'l' just logs a warning instead of aborting. The watchdog arms once flow first enters the tolerance band, so filling an empty line doesn't trigger it (default 120s allowed to first reach the band). Omit entirely to leave the watchdog off (default, and the only behavior for all pre-existing sequence files).
+A sequence file is a plain text file with one step per line, optionally preceded by header lines. Blank lines are ignored.
 
-### Sequence-wide pressure limit (optional)
-Put a line like "a30kPa,60s" as the very **first line** of the file, before any step, to abort (or "l30kPa,60s" to just log) if pressure stays above 30 kPa for a continuous 60s at any point in the run — regardless of which step or mode is active. Protects the sample from prolonged high-pressure exposure. Omit this line entirely to leave it disabled.
+#### Step line
 
-example: 
--　P01,30u,50u,0.16;0.022;0.1,a50per,10s: flow rate of 30 uL/min until 50 uL has been pumped; abort if flow strays outside +/-50% of 30 uL/min for more than 10s (after first reaching that band).  
--　P01,0u,20s: This means at valve position 01 with a flow rate of 0 uL/min for 20s.  
--　P03,400c,0s: This means setting temerature of the thermoplate at 40.0c.  
+```
+<valve>,<value><mode>,<stop><unit>[,<Kp>;<Ki>;<Kd>[,<a|l><tolerance>per[,<duration>s]]][,img]
+```
 
+Example: `P01,200u,400u,0.16;0.022;0.1`
 
+-　**[valve]**: `P` followed by the two-digit decimal valve position, `P01`-`P10`. It is converted to hex when the selector valve is addressed.
+-　**[value][mode]**: the mode letter decides what the number means. `p` = Pa (open loop), `u` = uL/min (closed-loop PID), `a` = acquire images (specify the MDA and position files in advance), `c` = Celsius x 10 for the ThermoPlate.
+  `50p` = 50 Pa, `50u` = 50 uL/min, `0a` = acquire, `400c` = 40.0 C.
+-　**[stop][unit]**: the stop condition. `s` = seconds, `u` = uL.
+-　**[Kp;Ki;Kd]** (optional): PID parameters, separated by semicolons. They carry over to later steps until another line changes them.
+-　**[stability watchdog]** (optional, requires the PID field, `u` mode only): `<a|l><tolerance>per[,<duration>s]`. `a` aborts the sequence (closes the valves, stops PID, pops up a message); `l` only logs a warning. It flags a step when the flow rate is outside +/-tolerance% of the setpoint for 70% of a trailing window (10s by default, or the duration given). The watchdog arms once the flow first enters the band, so filling a dry line does not trigger it; if the band is not reached within 120s of opening the valve, that is flagged instead as a blocked or empty line. Omit it to leave the watchdog off.
+-　**img** (optional, always the last field): posts a screenshot to Slack when the step completes. Off by default.
 
+#### Header lines (all optional)
 
+Put these before the first step, in any order. Each is consumed and is not shown as a step.
 
+| Line | Effect |
+|---|---|
+| `a30kPa,60s` | Sequence-wide pressure ceiling: abort if the pressure stays above 30 kPa for a continuous 60s at any point in the run, whatever step or mode is active. Protects the sample from prolonged high-pressure exposure. Use `l` in place of `a` to log only. |
+| `a2.5AI8,30s` | The same for the water sensor on analog input 8: abort if the reading stays above 2.5 for 30s. Needs `WATER_SENSOR` enabled in `config.py`. `l` logs only. |
+| `U06SFM9T6R3` | A Slack user ID. The person is mentioned in the first message of the run's Slack thread. |
+
+#### Examples
+
+-　`P01,30u,50u,0.16;0.022;0.1,a50per,10s`: flow rate of 30 uL/min until 50 uL has been pumped; abort if the flow strays outside +/-50% of 30 uL/min for more than 10s (after first reaching that band).
+-　`P01,0u,20s`: valve position 01 with a flow rate of 0 uL/min for 20s.
+-　`P03,400c,0s`: set the ThermoPlate temperature to 40.0 C.
+-　`P02,200u,4000u,0.16;0.022;0.1,img`: 200 uL/min until 4000 uL, and post a screenshot to Slack when the step finishes.
