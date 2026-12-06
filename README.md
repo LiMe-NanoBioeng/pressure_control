@@ -65,8 +65,8 @@ Where a quantity is given as *a*/*b*, the first number is for the **two-regulato
 | T13 | PEEK tube, 0.5 mm OD × 0.3 mm ID × 10 m | Institute of Microchemical Technology, ICT-30P | 1 | — | — | Institute of Microchemical Technology Co., Ltd. | — |
 | E1 | Printed circuit board | MiSA PCB (see Circuit Design) | 1 | 700 | 700 | PCBWay | [Search](https://www.pcbway.com/) |
 | E2 † | Digital-to-analog converter | Analog Devices, LTC2645CMS-L8#PBF | 1 | 1,129 | 1,129 | DigiKey | [Product page](https://www.digikey.jp/en/products/detail/analog-devices-inc/LTC2645CMS-L8-PBF/4931885) |
-| E3 † | 10 kΩ resistor | MFS25F10KB | 13 | 3 | 39 | Akizuki Denshi Tsusho | [Search](https://akizukidenshi.com/catalog/goods/search.aspx?search=x&keyword=MFS25F10KB) |
-| E4 † | 100 Ω resistor | CF25J100RB | 13 | 1 | 13 | Akizuki Denshi Tsusho | [Search](https://akizukidenshi.com/catalog/goods/search.aspx?search=x&keyword=CF25J100RB) |
+| E3 † | 10 kΩ resistor | MFS25F10KB | 14 | 3 | 42 | Akizuki Denshi Tsusho | [Search](https://akizukidenshi.com/catalog/goods/search.aspx?search=x&keyword=MFS25F10KB) |
+| E4 † | 100 Ω resistor | CF25J100RB | 14 | 1 | 14 | Akizuki Denshi Tsusho | [Search](https://akizukidenshi.com/catalog/goods/search.aspx?search=x&keyword=CF25J100RB) |
 | E5 † | Diode | 1N4007 | 1 | 3 | 3 | Akizuki Denshi Tsusho | [Search](https://akizukidenshi.com/catalog/goods/search.aspx?search=x&keyword=1N4007) |
 | E6 † | N-channel MOSFET | Isahaya Electronics, INKA114AS1-T112 | 13 | 40 | 520 | Akizuki Denshi Tsusho | [Search](https://akizukidenshi.com/catalog/goods/search.aspx?search=x&keyword=INKA114AS1) |
 | E7 | Pin socket | FHU-1x42SG | 1 | 80 | 80 | Akizuki Denshi Tsusho | [Search](https://akizukidenshi.com/catalog/goods/search.aspx?search=x&keyword=FHU-1x42SG) |
@@ -85,8 +85,8 @@ Where a quantity is given as *a*/*b*, the first number is for the **two-regulato
 
 | Configuration | Total (JPY) |
 |---|---:|
-| Two-regulator configuration (C3 × 2, SV1 × 2) | 254,832 |
-| 10-channel configuration (C3 × 1, SV1 × 10) | 252,116 |
+| Two-regulator configuration (C3 × 2, SV1 × 2) | 254,836 |
+| 10-channel configuration (C3 × 1, SV1 × 10) | 252,120 |
 
 Totals are for the MiSA device itself. They exclude the optional high-pressure regulators (C3-High), the optional selector valve (C5, an external accessory that is not part of the device), the part without a listed price (T13), and the additional parts below.
 
@@ -107,8 +107,8 @@ Totals are for the MiSA device itself. They exclude the optional high-pressure r
 - **T8** (Tube adapter): Quantity updated (was 1).
 - **T9** (PTFE tube): Supplier changed (was AsOne); maker name corrected (was Chukyo); length corrected to 10 m.
 - **E2** (Digital-to-analog converter): Total corrected (was 965 JPY).
-- **E3** (10 kΩ resistor): Quantity updated (was 11).
-- **E4** (100 Ω resistor): Quantity updated (was 11).
+- **E3** (10 kΩ resistor): Quantity updated to match circuit ver 1.0.0 (was 11).
+- **E4** (100 Ω resistor): Quantity updated to match circuit ver 1.0.0 (was 11).
 - **E5** (Diode): Unit price corrected.
 - **E6** (N-channel MOSFET): Quantity updated (was 10).
 - **E8** (Terminal block, 2P): Supplier changed (was Alphaplus Connectors & Cables Corp.).
