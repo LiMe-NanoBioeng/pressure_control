@@ -119,7 +119,7 @@ Totals are for the MiSA device itself. They include the additional parts (SV5, T
 - **E11** (0.1 µF capacitor): Quantity updated (was 25).
 - **E12** (10 µF 50 V electrolytic capacitor): Replaced 16 V part (16MH710MEFC4X7); rating must exceed 24 V.
 - **E13** (47 µF 25 V electrolytic capacitor): Quantity updated to match circuit ver 1.0.0 (was 10).
-- **E18** (H-bridge motor driver module, for switching the latching valve C7): Added; the latching valve switches on a reversal of supply polarity, which the H-bridge provides.
+- **E18** (H-bridge motor driver module, for switching the latching valve C7): Added; the latching valve switches on a reversal of supply polarity, so the two H-bridge inputs are driven from the two digital outputs the software already uses for it (channels DO11 and DO12 in `open_single_valve`).
 - **C3-High** (Electro-pneumatic regulator): Part number corrected (was ITV0005-2BL); moved to optional parts.
 
 Supplier names link to the product page; "product info" links go to the maker's page, and "(search)" marks links that open the supplier's search results for the part number, so check that the item matches before ordering.
