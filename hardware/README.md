@@ -65,3 +65,38 @@ reference, so a component on the schematic can be looked up directly in the
 
 The remaining parts (E1 board, E7 pin socket, E8 and E9 terminal blocks,
 E15 heat sink) have no single schematic reference.
+
+## Latching valve and H-bridge (E18)
+
+The latching valve (C7, NLV-2-N1G, 5 VDC) switches on a reversal of supply
+polarity, so it is driven through an H-bridge module (E18, Akizuki AE-DRV8832)
+powered from 5 V. The two H-bridge inputs take the two digital lines the
+software already uses for the valve — no extra pins are needed.
+
+`open_single_valve()` in `main.py` drives them as:
+
+```
+open:   DO12 low, DO11 high -> hold 1 s -> DO11 low
+close:  DO12 high, DO11 low -> hold 1 s -> DO12 low
+```
+
+`DO<n>` is the channel number in the serial protocol; the firmware
+(`Arduino-to-DAQ`, `Serial_base_v20260811.ino`) maps it through
+`Valvepins[] = {1,7,15,16,14,22,21,20,19,18,23,0,11}`:
+
+| Serial channel | Arduino pin | Broken out on |
+|---|---|---|
+| DO0–DO9 | D1, D7, D15, D16, D14, D22, D21, D20, D19, D18 | J7 / J11 (solenoid valves) |
+| DO10 | D23 | — (unused by `open_single_valve`) |
+| DO11 | D0 | J12 |
+| DO12 | D11 | J12 |
+
+J12 ("Remains…") is a direct break-out of the Arduino pins left spare in
+ver 0.2.2, labelled on the silkscreen as 3V, ~D11, RESET and D0/RX; there is
+no buffering between the Arduino and this header. Check the pin order against
+the board before wiring. If the valve opens when it should close, swap the two
+H-bridge inputs.
+
+Note that D0 is the Arduino Micro's hardware-serial RX pin (`Serial1`), which
+is separate from the USB serial link to the PC, so using it as a digital
+output does not disturb communication with MiSA.
