@@ -16,6 +16,7 @@ We provide the program for the Arduino micro as [another repository](https://git
 
 ### Circuit Design
 -[ver 1.0.0](https://ac63445c-dd2d-48c4-b03c-9c81ed2f14bc.usrfiles.com/ugd/ac6344_7c2367e04c394b84b0bb4f0bfbd53f81.pdf).  
+[Fabrication data (Gerber + drill, zip)](hardware/MiSA_PCB_v1.0.0_gerber.zip) · [files](hardware/pcb_v1.0.0/)  
 -　Added GND terminal for 5V switching.  
 -　Updated the silk screen.  
 
