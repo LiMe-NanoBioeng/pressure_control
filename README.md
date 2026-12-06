@@ -58,7 +58,7 @@ Where a quantity is given as *a*/*b*, the first number is for the **two-regulato
 | T6 | Tube fitting, 3 mm to M3 | BF3BU-M3 | 10 | 159 | 1,590 | MonotaRO | [Search](https://www.monotaro.com/s/?c=&q=BF3BU-M3) |
 | T7 | OD 3 mm urethane tube | UB0320-20-B, 3 mm × 2 mm × 20 m | 1 | 869 | 869 | MonotaRO | [Search](https://www.monotaro.com/s/?c=&q=UB0320-20-B) |
 | T8 † | Tube adapter | IDEX, Female Luer to 10-32 Female | 2 | 4,900 | 9,800 | GL Science | — |
-| T9 † | PTFE tube | Chukoh Chemical Industries, TUF-100, 0.5 mm × 1.59 mm × 10 m | 1 | 8,170 | 8,170 | MonotaRO | [Search](https://www.monotaro.com/s/?c=&q=TUF-100) |
+| T9 † | PTFE tube | Chukoh Chemical Industries, TUF-100, 0.5 mm ID × 1.5 mm OD × 1 m | 1 | 239 | 239 | MonotaRO | [Product page](https://www.monotaro.com/p/3760/8584/) |
 | T10 | Minuscule silicone plug | AsOne, 1-9662-05 | 10 | 37 | 370 | AsOne | [Search](https://axel.as-1.co.jp/asone/d/1-9662-05/) |
 | T11 | PEEK tubing, green, 1/16" OD × 0.030" ID × 5 ft | IDEX Health & Science, 1533 | 1 | 7,020 | 7,020 | Wakenyaku | [Product page](https://www.idex-hs.com/store/product-detail/peek_tubing_green_1_16_od_x_030_id_x_5ft) |
 | T12 | 1/16"-to-0.5 mm adapter sleeves for ICT tubes | Institute of Microchemical Technology, ICT-16S | 4 | 900 | 3,600 | Institute of Microchemical Technology Co., Ltd. | — |
@@ -85,8 +85,8 @@ Where a quantity is given as *a*/*b*, the first number is for the **two-regulato
 
 | Configuration | Total (JPY) |
 |---|---:|
-| Two-regulator configuration (C3 × 2, SV1 × 2) | 254,746 |
-| 10-channel configuration (C3 × 1, SV1 × 10) | 252,030 |
+| Two-regulator configuration (C3 × 2, SV1 × 2) | 246,815 |
+| 10-channel configuration (C3 × 1, SV1 × 10) | 244,099 |
 
 Totals are for the MiSA device itself. They exclude the optional high-pressure regulators (C3-High), the optional selector valve (C5, an external accessory that is not part of the device), the part without a listed price (T13), and the additional parts below.
 
@@ -105,7 +105,7 @@ Totals are for the MiSA device itself. They exclude the optional high-pressure r
 - **C7** (Latching solenoid valve): Replaced FLV-2-N1F (unstable in continuous operation) with NLV-2-N1G, 5 VDC coil, PEEK.
 - **SV1** (Solenoid valve): Part number, price and supplier updated (was S070B-5BC, 2,590 JPY, MISUMI); S070B-5BC-M3 × 2 for the two-regulator configuration, S070B-5BC × 10 for the 10-channel configuration.
 - **T8** (Tube adapter): Quantity updated (was 1).
-- **T9** (PTFE tube): Supplier changed (was AsOne); maker name corrected (was Chukyo); length corrected to 10 m.
+- **T9** (PTFE tube): Replaced with a 1 m roll from MonotaRO (was 0.5 mm × 1.59 mm × 10 m, 8,170 JPY, AsOne; maker name corrected from Chukyo).
 - **E2** (Digital-to-analog converter): Total corrected (was 965 JPY).
 - **E3** (10 kΩ resistor): Quantity updated to match circuit ver 1.0.0 (was 11).
 - **E4** (100 Ω resistor): Quantity updated to match circuit ver 1.0.0 (was 11).
