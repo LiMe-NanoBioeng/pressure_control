@@ -28,6 +28,96 @@ We provide the program for the Arduino micro as [another repository](https://git
 
 -[ver 0.1.0](https://ac63445c-dd2d-48c4-b03c-9c81ed2f14bc.usrfiles.com/ugd/ac6344_303ffac2c8ba416eb04ca054ac08d01f.pdf).
 
+## Bill of materials (latest version)
+
+This list supersedes Table S3 of the [Supporting Information](https://www.rsc.org/suppdata/d5/lc/d5lc00551e/d5lc00551e1.pdf) of Murai et al., *Lab Chip* (2025). Last updated: 2026-07-07. Prices are in Japanese yen (JPY) at the time of purchase and are for reference only.
+
+Part-number prefixes indicate where each part is used: **C** = controller box, **SV** = solenoid valve array, **T** = tubing, **E** = electric circuit. Parts marked † have changed since the published Table S3 (see [Changes from the published bill of materials](#changes-from-the-published-bill-of-materials)).
+
+Where a quantity is given as *a*/*b*, the first number is for the **two-regulator configuration** (two electro-pneumatic regulators, two solenoid valves) and the second for the **10-channel configuration** (one electro-pneumatic regulator, ten solenoid valves).
+
+| Part no. | Component | Manufacturer / part number | Qty | Unit cost (JPY) | Total (JPY) | Supplier | Material type | Order |
+|---|---|---|---:|---:|---:|---|---|---|
+| C1 † | Metal case | Takachi Electronics, enclosure MS133-21-23B | 1 | 11,980 | 11,980 | MonotaRO | Metal | [Search](https://www.monotaro.com/s/?c=&q=MS133-21-23B) |
+| C2 | Miniature DC diaphragm pump | Denso Sangyo, DSA-2FT-24 | 1 | 8,990 | 8,990 | MonotaRO | Other | [Search](https://www.monotaro.com/s/?c=&q=DSA-2FT-24) |
+| C3 † | Electro-pneumatic regulator | SMC, ITV0010-2CS | 2/1 | 24,900 | 49,800/24,900 | MISUMI | Other | [Product page](https://my.misumi-ec.com/vona2/detail/221006462250/) |
+| C3-High | Electro-pneumatic regulator (high pressure, optional) | SMC, ITV0005-2BL | 2 | 24,900 | 49,800 | MonotaRO | Other | [Search](https://www.monotaro.com/s/?c=&q=ITV0005-2BL) |
+| C4 | Syringe filter | Sartorius, Minisart RC4 | 1 | 7,498 | 7,498 | MonotaRO | Other | [Search](https://www.monotaro.com/s/?c=&q=Minisart%20RC4) |
+| C5 | MX Series II 10 Position/11 Port Selector Valve (optional) | IDEX Health & Science, MXX778-605 | 1 | 424,800 | 424,800 | Wakenyaku | Other | [Product page](https://www.avantorsciences.com/ca/en/product/16132936/rheodyne-mxx-low-pressure-valves-mx-series-ii-idex-health--science) |
+| C6 † | Flow sensor (0–1000 µL/min) | Sensirion, LG16-1000D | 1 | 97,881 | 97,881 | DigiKey | Other | [Product page](https://www.digikey.jp/en/products/detail/sensirion-ag/LG16-1000D/11568855) |
+| C7 † | Latching solenoid valve | Takasago Electric, NLV-2-N1G (5 VDC, PEEK) | 1 | 18,550 | 18,550 | Wakenyaku | Other | [Product page](https://takasago-fluidics.com/products/diaphragm-valve-nlv-series-pps-body-2-way-orifice-0-4-mm) |
+| SV1 † | Solenoid valve | SMC, S070B-5BC-M3 / S070B-5BC | 2/10 | 3,398/2,898 | 6,796/28,980 | MonotaRO | Other | [2-valve](https://www.monotaro.com/p/2936/2611/) / [10-valve](https://www.monotaro.com/p/2936/2602/) |
+| SV2 | Solenoid valve manifold | SMC, SS073B01-10C | 1 | 1,990 | 1,990 | MISUMI | Other | [Search](https://jp.misumi-ec.com/vona2/result/?Keyword=SS073B01-10C) |
+| SV3 | Screw | SMC, AXT632-106A-1 | 1 | 134 | 134 | MISUMI | Metal | [Search](https://jp.misumi-ec.com/vona2/result/?Keyword=AXT632-106A-1) |
+| SV4 | Bracket | SMC, S070B-80A-3 | 1 | 1,790 | 1,790 | MISUMI | Other | [Search](https://jp.misumi-ec.com/vona2/result/?Keyword=S070B-80A-3) |
+| T1 | OD 6 mm urethane tube | TU0604B-20, 6 mm × 4 mm × 20 m | 1 | 2,190 | 2,190 | MonotaRO | Polymer | [Search](https://www.monotaro.com/s/?c=&q=TU0604B-20) |
+| T2 | Tube fitting, 4 mm to 6 mm | MPG6-4 | 1 | 199 | 199 | MonotaRO | Other | [Search](https://www.monotaro.com/s/?c=&q=MPG6-4) |
+| T3 | OD 4 mm urethane tube | UB0425-20-B, 4 mm × 2.5 mm × 20 m | 1 | 949 | 949 | MonotaRO | Polymer | [Search](https://www.monotaro.com/s/?c=&q=UB0425-20-B) |
+| T4 | Syringe filter | Minisart RC4 | 1 | 7,498 | 7,498 | MonotaRO | Other | [Search](https://www.monotaro.com/s/?c=&q=Minisart%20RC4) |
+| T5 | Tube fitting, 4 mm to M5 | PC4-M5 | 1 | 199 | 199 | MonotaRO | Other | [Search](https://www.monotaro.com/s/?c=&q=PC4-M5) |
+| T6 | Tube fitting, 3 mm to M3 | BF3BU-M3 | 10 | 159 | 1,590 | MonotaRO | Other | [Search](https://www.monotaro.com/s/?c=&q=BF3BU-M3) |
+| T7 | OD 3 mm urethane tube | UB0320-20-B, 3 mm × 2 mm × 20 m | 1 | 869 | 869 | MonotaRO | Other | [Search](https://www.monotaro.com/s/?c=&q=UB0320-20-B) |
+| T8 † | Tube adapter | IDEX, Female Luer to 10-32 Female | 2 | 4,900 | 9,800 | GL Science | Polymer | — |
+| T9 † | PTFE tube | Chukoh Chemical Industries, TUF-100, 0.5 mm × 1.59 mm × 10 mm | 1 | 8,170 | 8,170 | MonotaRO | Polymer | [Search](https://www.monotaro.com/s/?c=&q=TUF-100) |
+| T10 | Minuscule silicone plug | AsOne, 1-9662-05 | 10 | 37 | 370 | AsOne | Polymer | [Search](https://axel.as-1.co.jp/asone/d/1-9662-05/) |
+| T11 | PEEK tubing, green, 1/16" OD × 0.030" ID × 5 ft | IDEX Health & Science, 1533 | 1 | 7,020 | 7,020 | Wakenyaku | Polymer | [Product page](https://www.idex-hs.com/store/product-detail/peek_tubing_green_1_16_od_x_030_id_x_5ft) |
+| T12 | 1/16"-to-0.5 mm adapter sleeves for ICT tubes | Institute of Microchemical Technology, ICT-16S | 4 | 900 | 3,600 | Institute of Microchemical Technology Co., Ltd. | Polymer | — |
+| T13 | PEEK tube, 0.5 mm OD × 0.3 mm ID × 10 m | Institute of Microchemical Technology, ICT-30P | 1 | — | — | Institute of Microchemical Technology Co., Ltd. | Polymer | — |
+| E1 | Printed circuit board | MiSA PCB (see Circuit Design) | 1 | 700 | 700 | PCBWay | Other | [Search](https://www.pcbway.com/) |
+| E2 † | Digital-to-analog converter | Analog Devices, LTC2645CMS-L8#PBF | 1 | 1,129 | 1,129 | DigiKey | Semiconductor | [Product page](https://www.digikey.jp/en/products/detail/analog-devices-inc/LTC2645CMS-L8-PBF/4931885) |
+| E3 † | 10 kΩ resistor | MFS25F10KB | 13 | 3 | 39 | Akizuki Denshi Tsusho | Other | [Search](https://akizukidenshi.com/catalog/goods/search.aspx?search=x&keyword=MFS25F10KB) |
+| E4 † | 100 Ω resistor | CF25J100RB | 13 | 1 | 13 | Akizuki Denshi Tsusho | Other | [Search](https://akizukidenshi.com/catalog/goods/search.aspx?search=x&keyword=CF25J100RB) |
+| E5 † | Diode | 1N4007 | 1 | 3 | 3 | Akizuki Denshi Tsusho | Semiconductor | [Search](https://akizukidenshi.com/catalog/goods/search.aspx?search=x&keyword=1N4007) |
+| E6 † | N-channel MOSFET | Isahaya Electronics, INKA114AS1-T112 | 13 | 40 | 520 | Akizuki Denshi Tsusho | Semiconductor | [Search](https://akizukidenshi.com/catalog/goods/search.aspx?search=x&keyword=INKA114AS1) |
+| E7 | Pin socket | FHU-1x42SG | 1 | 80 | 80 | Akizuki Denshi Tsusho | Other | [Search](https://akizukidenshi.com/catalog/goods/search.aspx?search=x&keyword=FHU-1x42SG) |
+| E8 † | Terminal block, 2P | TB111-2-2-E-1-1 | 10 | 35 | 350 | Akizuki Denshi Tsusho | Other | [Search](https://akizukidenshi.com/catalog/goods/search.aspx?search=x&keyword=TB111-2-2-E-1) |
+| E9 † | Terminal block, 3P | TB111-2-3-E-1-1 | 4 | 50 | 200 | Akizuki Denshi Tsusho | Other | [Search](https://akizukidenshi.com/catalog/goods/search.aspx?search=x&keyword=TB111-2-3-E-1) |
+| E10 | 1.65 mm DC jack | 2DC0005I100 | 1 | 25 | 25 | Akizuki Denshi Tsusho | Other | [Search](https://akizukidenshi.com/catalog/goods/search.aspx?search=x&keyword=2DC0005I100) |
+| E11 † | 0.1 µF capacitor | RDER72E104K2K1H03B | 5 | 10 | 50 | Akizuki Denshi Tsusho | Other | [Search](https://akizukidenshi.com/catalog/goods/search.aspx?search=x&keyword=RDER72E104K2K1H03B) |
+| E12 † | 10 µF 50 V electrolytic capacitor (printed C1 on the PCB) | 50PX10MEFC5X11 | 1 | 10 | 10 | Akizuki Denshi Tsusho | Other | [Search](https://akizukidenshi.com/catalog/goods/search.aspx?search=x&keyword=50PX10MEFC5X11) |
+| E13 | 47 µF 25 V electrolytic capacitor | 25MH747MEFC6.3X7 | 10 | 10 | 100 | Akizuki Denshi Tsusho | Other | [Search](https://akizukidenshi.com/catalog/goods/search.aspx?search=x&keyword=25MH747MEFC6.3X7) |
+| E14 | Voltage regulator | NJM7809FA | 1 | 50 | 50 | Akizuki Denshi Tsusho | Semiconductor | [Search](https://akizukidenshi.com/catalog/goods/search.aspx?search=x&keyword=NJM7809FA) |
+| E15 | Heat sink | 16PB017-01025 | 1 | 60 | 60 | Akizuki Denshi Tsusho | Metal | [Search](https://akizukidenshi.com/catalog/goods/search.aspx?search=x&keyword=16PB017-01025) |
+| E16 | Toggle switch | 1MS1-T1-B1-M1-Q-N | 1 | 80 | 80 | Akizuki Denshi Tsusho | Other | [Search](https://akizukidenshi.com/catalog/goods/search.aspx?search=x&keyword=1MS1-T1-B1-M1-Q-N) |
+| E17 | Arduino Micro | Arduino, A000053 | 1 | 3,560 | 3,560 | Akizuki Denshi Tsusho | Semiconductor | [Product page](https://jp.rs-online.com/web/p/arduino/7717667) |
+
+### Total cost
+
+| Configuration | Total (JPY) |
+|---|---:|
+| Two-regulator configuration (C3 × 2, SV1 × 2) | 254,832 |
+| 10-channel configuration (C3 × 1, SV1 × 10) | 252,116 |
+
+Totals exclude the optional high-pressure regulators (C3-High) and the selector valve (C5), the parts without a listed price (T13), and the additional parts below.
+
+### Additional parts not listed in Table S3
+
+| Part no. | Component | Manufacturer / part number | Qty | Order |
+|---|---|---|---:|---|
+| SV5 | Connector for solenoid valve SV1 | SMC, S070-14A | 2/10 | [Search](https://jp.misumi-ec.com/vona2/result/?Keyword=S070-14A) |
+| T14 | PEEK Luer-lock adapter, φ3 mm to 1/16" | ISIS, PS6601 | — | [Product page](https://www.isis-ltd.co.jp/product/tube-connector-valve/adapter-connector/A107) |
+
+### Changes from the published bill of materials
+
+- **C1** (Metal case): Part number, price and supplier updated (was MS133-21-28GS, 11,352 JPY, RS Components).
+- **C3** (Electro-pneumatic regulator): Quantity is 2 or 1 depending on the configuration (was 1).
+- **C6** (Flow sensor): Supplier added (DigiKey).
+- **C7** (Latching solenoid valve): Replaced FLV-2-N1F (unstable in continuous operation) with NLV-2-N1G, 5 VDC coil, PEEK.
+- **SV1** (Solenoid valve): Part number, price and supplier updated (was S070B-5BC, 2,590 JPY, MISUMI); S070B-5BC-M3 × 2 for the two-regulator configuration, S070B-5BC × 10 for the 10-channel configuration.
+- **T8** (Tube adapter): Quantity updated (was 1).
+- **T9** (PTFE tube): Supplier changed (was AsOne); maker name corrected (was Chukyo).
+- **E2** (Digital-to-analog converter): Total corrected (was 965 JPY).
+- **E3** (10 kΩ resistor): Quantity updated (was 11).
+- **E4** (100 Ω resistor): Quantity updated (was 11).
+- **E5** (Diode): Unit price corrected.
+- **E6** (N-channel MOSFET): Quantity updated (was 10).
+- **E8** (Terminal block, 2P): Supplier changed (was Alphaplus Connectors & Cables Corp.).
+- **E9** (Terminal block, 3P): Supplier changed (was Alphaplus Connectors & Cables Corp.).
+- **E11** (0.1 µF capacitor): Quantity updated (was 25).
+- **E12** (10 µF 50 V electrolytic capacitor): Replaced 16 V part (16MH710MEFC4X7); rating must exceed 24 V.
+
+"Search" links open the supplier's search results for the part number; check that the item matches before ordering.
+
 ## HybISS-MiSA
 To automate HybISS protocol with MiSA, we integrate the MiSA with a selector valve (IDEX Health & Science, MXX778-605), a ThermoPlate, and a microscope via pycromanager.
 install [pycromanager](https://pycro-manager.readthedocs.io/en/latest/index.html) for micro-manager, [pymobus](https://pypi.org/project/pymodbus/) for Thermoplate, and [pytest](https://pypi.org/project/pytest/).
