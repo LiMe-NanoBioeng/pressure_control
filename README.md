@@ -72,6 +72,7 @@ Where a quantity is given as *a*/*b*, the first number is for the **two-regulato
 | E15 | Heat sink | 16PB017-01025 | 1 | 60 | 60 | [Akizuki Denshi Tsusho](https://akizukidenshi.com/catalog/goods/search.aspx?search=x&keyword=16PB017-01025) (search) |
 | E16 | Toggle switch | 1MS1-T1-B1-M1-Q-N | 1 | 80 | 80 | [Akizuki Denshi Tsusho](https://akizukidenshi.com/catalog/goods/search.aspx?search=x&keyword=1MS1-T1-B1-M1-Q-N) (search) |
 | E17 | Arduino Micro | Arduino, A000053 | 1 | 3,560 | 3,560 | [Akizuki Denshi Tsusho](https://akizukidenshi.com/catalog/goods/search.aspx?search=x&keyword=A000053) (search) |
+| E18 † | H-bridge motor driver module, for switching the latching valve C7 | Akizuki AE-DRV8832 (TI DRV8832) | 1 | 210 | 210 | [Akizuki Denshi Tsusho](https://akizukidenshi.com/catalog/g/g106375/) |
 
 ### Optional parts
 
@@ -87,8 +88,8 @@ Where a quantity is given as *a*/*b*, the first number is for the **two-regulato
 
 | Configuration | Total (JPY) |
 |---|---:|
-| Two-regulator configuration (C3 × 2, SV1 × 2) | 261,033 |
-| 10-channel configuration (C3 × 1, SV1 × 10) | 315,189 |
+| Two-regulator configuration (C3 × 2, SV1 × 2) | 261,243 |
+| 10-channel configuration (C3 × 1, SV1 × 10) | 315,399 |
 
 Totals are for the MiSA device itself. They include the additional parts (SV5, T14) and exclude the optional parts (C3-High, C5) and the part without a listed price (T13).
 
@@ -118,9 +119,8 @@ Totals are for the MiSA device itself. They include the additional parts (SV5, T
 - **E11** (0.1 µF capacitor): Quantity updated (was 25).
 - **E12** (10 µF 50 V electrolytic capacitor): Replaced 16 V part (16MH710MEFC4X7); rating must exceed 24 V.
 - **E13** (47 µF 25 V electrolytic capacitor): Quantity updated to match circuit ver 1.0.0 (was 10).
+- **E18** (H-bridge motor driver module, for switching the latching valve C7): Added; the latching valve switches on a reversal of supply polarity, which the H-bridge provides.
 - **C3-High** (Electro-pneumatic regulator): Part number corrected (was ITV0005-2BL); moved to optional parts.
-- **SV5** (Connector for solenoid valve): Added; the published list omitted the connectors (S070-14A, SMC) for the solenoid valves.
-- **T14** (PEEK Luer adapter): Added; PS6601 connects φ3 mm tubes to 1/16" tubes.
 
 Supplier names link to the product page; "product info" links go to the maker's page, and "(search)" marks links that open the supplier's search results for the part number, so check that the item matches before ordering.
 
