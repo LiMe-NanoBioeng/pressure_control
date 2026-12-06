@@ -42,7 +42,6 @@ Where a quantity is given as *a*/*b*, the first number is for the **two-regulato
 | C2 | Miniature DC diaphragm pump | Denso Sangyo, DSA-2FT-24 | 1 | 8,990 | 8,990 | MonotaRO | [Search](https://www.monotaro.com/s/?c=&q=DSA-2FT-24) |
 | C3 † | Electro-pneumatic regulator | SMC, ITV0010-2CS | 2/1 | 24,900 | 49,800/24,900 | MISUMI | [Product page](https://my.misumi-ec.com/vona2/detail/221006462250/) |
 | C4 | Syringe filter | Sartorius, Minisart RC4 | 1 | 7,498 | 7,498 | MonotaRO | [Search](https://www.monotaro.com/s/?c=&q=Minisart%20RC4) |
-| C5 | MX Series II 10 Position/11 Port Selector Valve (optional) | IDEX Health & Science, MXX778-605 | 1 | 424,800 | 424,800 | Wakenyaku | [Product page](https://www.avantorsciences.com/ca/en/product/16132936/rheodyne-mxx-low-pressure-valves-mx-series-ii-idex-health--science) |
 | C6 † | Flow sensor (0–1000 µL/min) | Sensirion, LG16-1000D | 1 | 97,881 | 97,881 | DigiKey | [Product page](https://www.digikey.jp/en/products/detail/sensirion-ag/LG16-1000D/11568855) |
 | C7 † | Latching solenoid valve | Takasago Electric, NLV-2-N1G (5 VDC, PEEK) | 1 | 18,550 | 18,550 | Wakenyaku | [Product page](https://takasago-fluidics.com/products/diaphragm-valve-nlv-series-pps-body-2-way-orifice-0-4-mm) |
 | SV1 † | Solenoid valve | SMC, S070B-5BC-M3 / S070B-5BC | 2/10 | 3,398/2,898 | 6,796/28,980 | MonotaRO | [2-valve](https://www.monotaro.com/p/2936/2611/) / [10-valve](https://www.monotaro.com/p/2936/2602/) |
@@ -84,9 +83,11 @@ Where a quantity is given as *a*/*b*, the first number is for the **two-regulato
 
 | Part no. | Component | Manufacturer / part number | Qty | Unit cost (JPY) | Total (JPY) | Supplier | Order |
 |---|---|---|---:|---:|---:|---|---|
-| C3-High | Electro-pneumatic regulator (high pressure) | SMC, ITV0005-2BL | 2 | 24,900 | 49,800 | MonotaRO | [Search](https://www.monotaro.com/s/?c=&q=ITV0005-2BL) |
+| C5 | MX Series II 10 Position/11 Port Selector Valve | IDEX Health & Science, MXX778-605 | 1 | 424,800 | 424,800 | Wakenyaku | [Product page](https://www.avantorsciences.com/ca/en/product/16132936/rheodyne-mxx-low-pressure-valves-mx-series-ii-idex-health--science) |
+| C3-High | Electro-pneumatic regulator (high pressure) | SMC, ITV0050-2BL | 2 | 24,900 | 49,800 | MonotaRO | [Search](https://www.monotaro.com/s/?c=&q=ITV0050-2BL) |
 
-Use C3-High in place of C3 for high-pressure applications (up to 900 kPa), together with an external gas source such as a nitrogen cylinder.
+- **C3-High:** use in place of C3 for high-pressure applications (up to 900 kPa), together with an external gas source such as a nitrogen cylinder.
+- **C5:** an external selector valve for multiplexed reagent delivery (e.g., HybISS); it is not part of the MiSA device.
 
 ### Total cost
 
@@ -95,14 +96,14 @@ Use C3-High in place of C3 for high-pressure applications (up to 900 kPa), toget
 | Two-regulator configuration (C3 × 2, SV1 × 2) | 246,815 |
 | 10-channel configuration (C3 × 1, SV1 × 10) | 244,099 |
 
-Totals are for the MiSA device itself. They exclude the optional parts (C3-High), the optional selector valve (C5, an external accessory that is not part of the device), the part without a listed price (T13), and the additional parts below.
+Totals are for the MiSA device itself. They exclude the optional parts (C3-High, C5), the part without a listed price (T13), and the additional parts below.
 
 ### Additional parts not listed in Table S3
 
-| Part no. | Component | Manufacturer / part number | Qty | Order |
-|---|---|---|---:|---|
-| SV5 | Connector for solenoid valve SV1 | SMC, S070-14A | 2/10 | [Search](https://jp.misumi-ec.com/vona2/result/?Keyword=S070-14A) |
-| T14 | PEEK Luer-lock adapter, φ3 mm to 1/16" | ISIS, PS6601 | — | [Product page](https://www.isis-ltd.co.jp/product/tube-connector-valve/adapter-connector/A107) |
+| Part no. | Component | Manufacturer / part number | Qty | Unit cost (JPY) | Order |
+|---|---|---|---:|---:|---|
+| SV5 | Connector for solenoid valve SV1 | SMC, S070-14A | 2/10 | — | [Search](https://jp.misumi-ec.com/vona2/result/?Keyword=S070-14A) |
+| T14 | PEEK Luer adapter, female Luer to 1/4-28 UNF female (connects φ3 mm tubes to 1/16" tubes) | PS6601 (AS ONE 64-9347-02) | — | 7,000 | [Product page](https://axel.as-1.co.jp/asone/d/64-9347-02/) |
 
 ### Changes from the published bill of materials
 
@@ -123,6 +124,7 @@ Totals are for the MiSA device itself. They exclude the optional parts (C3-High)
 - **E11** (0.1 µF capacitor): Quantity updated (was 25).
 - **E12** (10 µF 50 V electrolytic capacitor): Replaced 16 V part (16MH710MEFC4X7); rating must exceed 24 V.
 - **E13** (47 µF 25 V electrolytic capacitor): Quantity updated to match circuit ver 1.0.0 (was 10).
+- **C3-High** (Electro-pneumatic regulator): Part number corrected (was ITV0005-2BL); moved to optional parts.
 
 "Search" links open the supplier's search results for the part number; check that the item matches before ordering.
 
