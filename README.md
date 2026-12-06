@@ -75,7 +75,7 @@ Where a quantity is given as *a*/*b*, the first number is for the **two-regulato
 | E10 | 1.65 mm DC jack | 2DC0005I100 | 1 | 25 | 25 | Akizuki Denshi Tsusho | [Search](https://akizukidenshi.com/catalog/goods/search.aspx?search=x&keyword=2DC0005I100) |
 | E11 † | 0.1 µF capacitor | RDER72E104K2K1H03B | 5 | 10 | 50 | Akizuki Denshi Tsusho | [Search](https://akizukidenshi.com/catalog/goods/search.aspx?search=x&keyword=RDER72E104K2K1H03B) |
 | E12 † | 10 µF 50 V electrolytic capacitor (printed C1 on the PCB) | 50PX10MEFC5X11 | 1 | 10 | 10 | Akizuki Denshi Tsusho | [Search](https://akizukidenshi.com/catalog/goods/search.aspx?search=x&keyword=50PX10MEFC5X11) |
-| E13 | 47 µF 25 V electrolytic capacitor | 25MH747MEFC6.3X7 | 10 | 10 | 100 | Akizuki Denshi Tsusho | [Search](https://akizukidenshi.com/catalog/goods/search.aspx?search=x&keyword=25MH747MEFC6.3X7) |
+| E13 † | 47 µF 25 V electrolytic capacitor | 25MH747MEFC6.3X7 | 1 | 10 | 10 | Akizuki Denshi Tsusho | [Search](https://akizukidenshi.com/catalog/goods/search.aspx?search=x&keyword=25MH747MEFC6.3X7) |
 | E14 | Voltage regulator | NJM7809FA | 1 | 50 | 50 | Akizuki Denshi Tsusho | [Search](https://akizukidenshi.com/catalog/goods/search.aspx?search=x&keyword=NJM7809FA) |
 | E15 | Heat sink | 16PB017-01025 | 1 | 60 | 60 | Akizuki Denshi Tsusho | [Search](https://akizukidenshi.com/catalog/goods/search.aspx?search=x&keyword=16PB017-01025) |
 | E16 | Toggle switch | 1MS1-T1-B1-M1-Q-N | 1 | 80 | 80 | Akizuki Denshi Tsusho | [Search](https://akizukidenshi.com/catalog/goods/search.aspx?search=x&keyword=1MS1-T1-B1-M1-Q-N) |
@@ -85,8 +85,8 @@ Where a quantity is given as *a*/*b*, the first number is for the **two-regulato
 
 | Configuration | Total (JPY) |
 |---|---:|
-| Two-regulator configuration (C3 × 2, SV1 × 2) | 254,836 |
-| 10-channel configuration (C3 × 1, SV1 × 10) | 252,120 |
+| Two-regulator configuration (C3 × 2, SV1 × 2) | 254,746 |
+| 10-channel configuration (C3 × 1, SV1 × 10) | 252,030 |
 
 Totals are for the MiSA device itself. They exclude the optional high-pressure regulators (C3-High), the optional selector valve (C5, an external accessory that is not part of the device), the part without a listed price (T13), and the additional parts below.
 
@@ -115,6 +115,7 @@ Totals are for the MiSA device itself. They exclude the optional high-pressure r
 - **E9** (Terminal block, 3P): Supplier changed (was Alphaplus Connectors & Cables Corp.).
 - **E11** (0.1 µF capacitor): Quantity updated (was 25).
 - **E12** (10 µF 50 V electrolytic capacitor): Replaced 16 V part (16MH710MEFC4X7); rating must exceed 24 V.
+- **E13** (47 µF 25 V electrolytic capacitor): Quantity updated to match circuit ver 1.0.0 (was 10).
 
 "Search" links open the supplier's search results for the part number; check that the item matches before ordering.
 
