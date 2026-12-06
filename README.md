@@ -41,7 +41,6 @@ Where a quantity is given as *a*/*b*, the first number is for the **two-regulato
 | C1 † | Metal case | Takachi Electronics, enclosure MS133-21-23B | 1 | 11,980 | 11,980 | MonotaRO | [Search](https://www.monotaro.com/s/?c=&q=MS133-21-23B) |
 | C2 | Miniature DC diaphragm pump | Denso Sangyo, DSA-2FT-24 | 1 | 8,990 | 8,990 | MonotaRO | [Search](https://www.monotaro.com/s/?c=&q=DSA-2FT-24) |
 | C3 † | Electro-pneumatic regulator | SMC, ITV0010-2CS | 2/1 | 24,900 | 49,800/24,900 | MISUMI | [Product page](https://my.misumi-ec.com/vona2/detail/221006462250/) |
-| C3-High | Electro-pneumatic regulator (high pressure, optional) | SMC, ITV0005-2BL | 2 | 24,900 | 49,800 | MonotaRO | [Search](https://www.monotaro.com/s/?c=&q=ITV0005-2BL) |
 | C4 | Syringe filter | Sartorius, Minisart RC4 | 1 | 7,498 | 7,498 | MonotaRO | [Search](https://www.monotaro.com/s/?c=&q=Minisart%20RC4) |
 | C5 | MX Series II 10 Position/11 Port Selector Valve (optional) | IDEX Health & Science, MXX778-605 | 1 | 424,800 | 424,800 | Wakenyaku | [Product page](https://www.avantorsciences.com/ca/en/product/16132936/rheodyne-mxx-low-pressure-valves-mx-series-ii-idex-health--science) |
 | C6 † | Flow sensor (0–1000 µL/min) | Sensirion, LG16-1000D | 1 | 97,881 | 97,881 | DigiKey | [Product page](https://www.digikey.jp/en/products/detail/sensirion-ag/LG16-1000D/11568855) |
@@ -81,6 +80,14 @@ Where a quantity is given as *a*/*b*, the first number is for the **two-regulato
 | E16 | Toggle switch | 1MS1-T1-B1-M1-Q-N | 1 | 80 | 80 | Akizuki Denshi Tsusho | [Search](https://akizukidenshi.com/catalog/goods/search.aspx?search=x&keyword=1MS1-T1-B1-M1-Q-N) |
 | E17 | Arduino Micro | Arduino, A000053 | 1 | 3,560 | 3,560 | Akizuki Denshi Tsusho | [Product page](https://jp.rs-online.com/web/p/arduino/7717667) |
 
+### Optional parts
+
+| Part no. | Component | Manufacturer / part number | Qty | Unit cost (JPY) | Total (JPY) | Supplier | Order |
+|---|---|---|---:|---:|---:|---|---|
+| C3-High | Electro-pneumatic regulator (high pressure) | SMC, ITV0005-2BL | 2 | 24,900 | 49,800 | MonotaRO | [Search](https://www.monotaro.com/s/?c=&q=ITV0005-2BL) |
+
+Use C3-High in place of C3 for high-pressure applications (up to 900 kPa), together with an external gas source such as a nitrogen cylinder.
+
 ### Total cost
 
 | Configuration | Total (JPY) |
@@ -88,7 +95,7 @@ Where a quantity is given as *a*/*b*, the first number is for the **two-regulato
 | Two-regulator configuration (C3 × 2, SV1 × 2) | 246,815 |
 | 10-channel configuration (C3 × 1, SV1 × 10) | 244,099 |
 
-Totals are for the MiSA device itself. They exclude the optional high-pressure regulators (C3-High), the optional selector valve (C5, an external accessory that is not part of the device), the part without a listed price (T13), and the additional parts below.
+Totals are for the MiSA device itself. They exclude the optional parts (C3-High), the optional selector valve (C5, an external accessory that is not part of the device), the part without a listed price (T13), and the additional parts below.
 
 ### Additional parts not listed in Table S3
 
