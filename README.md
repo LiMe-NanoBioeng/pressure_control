@@ -88,7 +88,7 @@ Where a quantity is given as *a*/*b*, the first number is for the **two-regulato
 | Two-regulator configuration (C3 × 2, SV1 × 2) | 254,832 |
 | 10-channel configuration (C3 × 1, SV1 × 10) | 252,116 |
 
-Totals exclude the optional high-pressure regulators (C3-High) and the selector valve (C5), the parts without a listed price (T13), and the additional parts below.
+Totals are for the MiSA device itself. They exclude the optional high-pressure regulators (C3-High), the optional selector valve (C5, an external accessory that is not part of the device), the part without a listed price (T13), and the additional parts below.
 
 ### Additional parts not listed in Table S3
 
