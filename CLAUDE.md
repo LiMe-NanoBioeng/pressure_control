@@ -53,19 +53,26 @@ All COM ports and hardware flags are set in `config.py`:
 
 ### Sequence File Format
 
-Sequence files (in `seqfiles/`) are plain text, one command per line:
+Sequence files (in `seqfiles/`) are plain text, one command per line, optionally preceded by header lines. Blank lines are skipped.
 
 ```
-<valve>,<value><mode>,<stop><unit>[,<Kp>;<Ki>;<Kd>[,<a|l><tolerance>per[,<duration>s]]]
+<valve>,<value><mode>,<stop><unit>[,<Kp>;<Ki>;<Kd>[,<a|l><tolerance>per[,<duration>s]]][,img]
 ```
 
-- `<valve>`: `P01`–`P0A` (hex, P=pressure-driven) or `A04` (acquire at this valve position)
-- `<mode>`: `u` = µL/min flow rate, `p` = raw Pa pressure (open-loop), `a` = acquire images, `c` = Celsius (×10 for ThermoPlate)
-- `<unit>`: `s` = seconds (time-based stop), `u` = µL (volume-based stop)
-- PID parameters are optional per-step overrides; defaults are (0.1, 0.001, 0.1)
-- Stability watchdog (optional, `u` mode only, requires the PID field to be present): `<a|l><tolerance>per[,<duration>s]`, e.g. `a50per,10s`. `a` aborts the sequence (via `abort_program()` + a blocking `QMessageBox`) if flow strays outside ±`tolerance`% of setpoint for more than `duration` seconds (default 10s); `l` only logs a warning (`_flag_instability`, dedup'd so it won't spam). The watchdog only arms once flow first enters the tolerance band — so a dry line filling up doesn't trip it — within `STABILITY_ARM_TIMEOUT_S` (120s) of opening the valve, else it flags as if unstable (blocked/empty line). Omitting the field disables the watchdog for that step (default; all pre-existing sequence files are unaffected). See `seqfiles/priming_30uLmin.txt` for an example.
+- `<valve>`: `P` plus a two-digit **decimal** position, `P01`-`P10` (parsed as `int(valve[1:])` in `read_seq_commands`; converted to hex only when addressing the MXsII selector valve, `f"P{valve_num:02X}"`). The prefix letter itself is not interpreted, but a step token must start with an uppercase letter so header lines can be told apart.
+- `<mode>`: `u` = uL/min flow rate (closed-loop PID), `p` = raw Pa pressure (open loop), `a` = acquire images, `c` = Celsius (x10 for ThermoPlate). Acquisition is selected by the mode letter (`P02,0a,0s`), not by the valve prefix.
+- `<unit>`: `s` = seconds (time-based stop), `u` = uL (volume-based stop)
+- PID parameters are optional; once given they persist in `ui.last_pid` for later steps until another line changes them. Initial values are (0.1, 0.001, 0.1).
+- Stability watchdog (optional, `u` mode only, requires the PID field to be present): `<a|l><tolerance>per[,<duration>s]`, e.g. `a50per,10s`. `a` aborts the sequence (via `abort_program()` + a blocking `QMessageBox`); `l` only logs a warning (`_flag_instability`, dedup'd so it won't spam). `_check_flow_stability` flags a step when the flow has been outside the +/-`tolerance`% band for at least `STABILITY_OCCUPANCY` (0.7) of the trailing `duration`-second window (default `STABILITY_SUSTAIN_S`, 10s) - not necessarily continuously. The watchdog only arms once flow first enters the tolerance band - so a dry line filling up doesn't trip it - within `STABILITY_ARM_TIMEOUT_S` (120s) of opening the valve, else it flags as if unstable (blocked/empty line). Omitting the field disables the watchdog for that step (default; all pre-existing sequence files are unaffected).
+- `img` (optional, always the last field, after PID and the watchdog): sets `ui.send_step_image`, which uploads a window screenshot to the run's Slack thread when the step completes. Off by default.
 
-An optional **first line** in the file, before any step, sets a sequence-wide pressure ceiling (parsed in `openSeqFile`, checked every tick in `_check_pressure_limit` regardless of which step/mode is active): `<a|l><kPa value>kPa,<duration>s`, e.g. `a30kPa,60s` aborts if channel-1 pressure (`valveLcd_1`, the channel the sequence engine drives) stays above 30 kPa for a continuous 60s — protects the sample from prolonged high-pressure exposure. Distinguished from a normal step because valve tokens always start with uppercase `P`/`A`. Omit to leave disabled (default).
+**Header lines** (all optional) sit before the first step and may appear **in any order**; `openSeqFile` consumes each one and stops at the first line that matches none of them, so they never appear as steps:
+
+- `<a|l><kPa value>kPa,<duration>s`, e.g. `a30kPa,60s` - sequence-wide pressure ceiling, checked every tick in `_check_pressure_limit` regardless of which step/mode is active: aborts (or logs) if channel-1 pressure (`valveLcd_1`, the channel the sequence engine drives) stays above the threshold for a continuous 60s. Protects the sample from prolonged high-pressure exposure.
+- `<a|l><value>AI8,<duration>s`, e.g. `a2.5AI8,30s` - same thing for the water sensor on analog input 8 (`conf.WaterSensorCh`, only sampled when `conf.WATER_SENSOR` is set), checked in `_check_ai8_limit`. The current reading is also shown in the window title.
+- A bare Slack user ID (all-uppercase alphanumeric, >= 9 chars, starting with `U`, no comma), e.g. `U06SFM9T6R3` - stored in `ui.slack_mention_user_id` and mentioned in the thread's first message (see `_start_slack_thread`).
+
+Headers are distinguishable from steps because valve tokens always start with an uppercase `P`/`A` and contain a comma.
 
 ### Sequence State Machine
 
