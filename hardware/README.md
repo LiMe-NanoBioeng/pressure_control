@@ -92,10 +92,19 @@ close:  DO12 high, DO11 low -> hold 1 s -> DO12 low
 | DO12 | D11 | J12 |
 
 J12 ("Remains…") is a direct break-out of the Arduino pins left spare in
-ver 0.2.2, labelled on the silkscreen as 3V, ~D11, RESET and D0/RX; there is
-no buffering between the Arduino and this header. Check the pin order against
-the board before wiring. If the valve opens when it should close, swap the two
-H-bridge inputs.
+ver 0.2.2, with no buffering between the Arduino and the header. Tracing the
+nets in the ver 1.0.0 schematic gives:
+
+| J12 pin | Arduino pin | Serial channel |
+|---|---|---|
+| 1 | D0/RX | DO11 |
+| 2 | RESET | — |
+| 3 | ~D11 | DO12 |
+| 4 | 3V | — |
+
+These pin numbers are also printed in red on
+`MiSA_circuit_v1.0.0_with_BOM_refs.pdf`. If the valve opens when it should
+close, swap the two H-bridge inputs.
 
 Note that D0 is the Arduino Micro's hardware-serial RX pin (`Serial1`), which
 is separate from the USB serial link to the PC, so using it as a digital
