@@ -93,16 +93,16 @@ Where a quantity is given as *a*/*b*, the first number is for the **two-regulato
 
 | Configuration | Total (JPY) |
 |---|---:|
-| Two-regulator configuration (C3 × 2, SV1 × 2) | 260,815 |
-| 10-channel configuration (C3 × 1, SV1 × 10) | 314,099 |
+| Two-regulator configuration (C3 × 2, SV1 × 2) | 261,033 |
+| 10-channel configuration (C3 × 1, SV1 × 10) | 315,189 |
 
-Totals are for the MiSA device itself. They include the additional part T14 and exclude the optional parts (C3-High, C5) and the parts without a listed price (T13, SV5).
+Totals are for the MiSA device itself. They include the additional parts (SV5, T14) and exclude the optional parts (C3-High, C5) and the part without a listed price (T13).
 
 ### Additional parts not listed in Table S3
 
 | Part no. | Component | Manufacturer / part number | Qty | Unit cost (JPY) | Total (JPY) | Order |
 |---|---|---|---:|---:|---:|---|
-| SV5 | Connector for solenoid valve SV1 | SMC, S070-14A | 2/10 | — | — | [Search](https://jp.misumi-ec.com/vona2/result/?Keyword=S070-14A) |
+| SV5 | Connector for solenoid valve SV1 (150 mm lead) | SMC, S070-14A | 2/10 | 109 | 218/1,090 | [Product page](https://www.monotaro.com/p/2936/2225/) |
 | T14 | PEEK Luer adapter, female Luer to 1/4-28 UNF female (connects φ3 mm tubes to 1/16" tubes) | PS6601 (AS ONE 64-9347-02) | 2/10 | 7,000 | 14,000/70,000 | [Product page](https://axel.as-1.co.jp/asone/d/64-9347-02/) |
 
 ### Changes from the published bill of materials
