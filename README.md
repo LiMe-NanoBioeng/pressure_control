@@ -7,13 +7,6 @@ MiSA offers flexible and multiplexed fluid control for various applications, pro
 MiSA works on GUI-based Python code that communicates with devices through an Arduino micro via a serial connection using pySerial.
 We provide the program for the Arduino micro as [another repository](https://github.com/LiMe-NanoBioeng/Arduino-to-DAQ.git).
 
-### Update:
-
--　The part E12 (as printed C1 on the PCB board) in the parts list was incorrect. The 10 uF electrolytic capacitor needs a rated voltage higher than 24 V. Use sometihg like 50PX10MEFC5X11.  
--　The parts list is missing connectors (S070-14A, SMC) for the solenoid valves (S070B-5BC, SMC).  
--　The latching valve (FLV2-N1F, Takasago Electric) becomes unstable when continuously operated. We recommend NLV-2-N1G (Takasago Electric) instead of FLV2-N1F.  
--　We use PEEK Luer-lock-adapters [PS6601](https://www.isis-ltd.co.jp/product/tube-connector-valve/adapter-connector/A107) to connect phi3 tubes to 1/16" tubes.  
-
 ### Circuit Design
 -ver 1.0.0: [Schematic](hardware/MiSA_circuit_v1.0.0_with_BOM_refs.pdf) (with bill-of-materials part numbers) · [Fabrication data (Gerber + drill, zip)](hardware/MiSA_PCB_v1.0.0_gerber.zip) · [files](hardware/pcb_v1.0.0/)  
 <img src="hardware/pcb_v1.0.0/MiSA_PCB_v1.0.0_top.png" width="420" alt="MiSA PCB ver 1.0.0, top view">  
@@ -126,6 +119,8 @@ Totals are for the MiSA device itself. They include the additional parts (SV5, T
 - **E12** (10 µF 50 V electrolytic capacitor): Replaced 16 V part (16MH710MEFC4X7); rating must exceed 24 V.
 - **E13** (47 µF 25 V electrolytic capacitor): Quantity updated to match circuit ver 1.0.0 (was 10).
 - **C3-High** (Electro-pneumatic regulator): Part number corrected (was ITV0005-2BL); moved to optional parts.
+- **SV5** (Connector for solenoid valve): Added; the published list omitted the connectors (S070-14A, SMC) for the solenoid valves.
+- **T14** (PEEK Luer adapter): Added; PS6601 connects φ3 mm tubes to 1/16" tubes.
 
 Supplier names link to the product page; "product info" links go to the maker's page, and "(search)" marks links that open the supplier's search results for the part number, so check that the item matches before ordering.
 
