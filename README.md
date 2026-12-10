@@ -34,7 +34,7 @@ Where a quantity is given as *a*/*b*, the first number is for the **two-regulato
 |---|---|---|---:|---:|---:|---|
 | C1 † | Metal case | Takachi Electronics, enclosure MS133-21-23B | 1 | 11,980 | 11,980 | [MonotaRO](https://www.monotaro.com/s/?c=&q=MS133-21-23B) (search) |
 | C2 | Miniature DC diaphragm pump | Denso Sangyo, DSA-2FT-24 | 1 | 8,990 | 8,990 | [MonotaRO](https://www.monotaro.com/s/?c=&q=DSA-2FT-24) (search) |
-| C3 † | Electro-pneumatic regulator | SMC, ITV0010-2CS | 2/1 | 24,900 | 49,800/24,900 | [MISUMI](https://my.misumi-ec.com/vona2/detail/221006462250/) |
+| C3 † | Electro-pneumatic regulator | SMC, ITV0010-2CS | 2/1 | 27,980 | 55,960/27,980 | [MonotaRO](https://www.monotaro.com/p/2183/3612/) |
 | C4 | Syringe filter | Sartorius, Minisart RC4 | 1 | 7,498 | 7,498 | [MonotaRO](https://www.monotaro.com/s/?c=&q=Minisart%20RC4) (search) |
 | C6 † | Flow sensor (0–1000 µL/min) | Sensirion, LG16-1000D | 1 | 97,881 | 97,881 | [DigiKey](https://www.digikey.jp/en/products/detail/sensirion-ag/LG16-1000D/11568855) |
 | C7 † | Latching solenoid valve | Takasago Electric, NLV-2-N1G (5 VDC, PEEK) | 1 | 18,550 | 18,550 | Wakenyaku ([product info](https://takasago-fluidics.com/products/diaphragm-valve-nlv-series-pps-body-2-way-orifice-0-4-mm)) |
@@ -88,8 +88,8 @@ Where a quantity is given as *a*/*b*, the first number is for the **two-regulato
 
 | Configuration | Total (JPY) |
 |---|---:|
-| Two-regulator configuration (C3 × 2, SV1 × 2) | 261,243 |
-| 10-channel configuration (C3 × 1, SV1 × 10) | 315,399 |
+| Two-regulator configuration (C3 × 2, SV1 × 2) | 267,403 |
+| 10-channel configuration (C3 × 1, SV1 × 10) | 318,479 |
 
 Totals are for the MiSA device itself. They include the additional parts (SV5, T14) and exclude the optional parts (C3-High, C5) and the part without a listed price (T13).
 
