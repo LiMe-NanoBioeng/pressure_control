@@ -1,1 +1,4 @@
 slack.txt
+__pycache__/
+*.pyc
+ports.txt

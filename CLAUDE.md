@@ -30,7 +30,7 @@ pyuic5 -o droplet_gui.py droplet_gui.ui
 
 ## Hardware Configuration
 
-All COM ports and hardware flags are set in `config.py`:
+Hardware flags are set in `config.py`. COM ports differ between PCs, so they are read from `ports.txt` (`KEY=value` per line, next to `config.py`; `_load_ports`), which is gitignored; missing file/keys fall back to the defaults in `_load_ports`. Don't hard-code a PC's ports in `config.py`.
 - `ARDUINO_PORT` — Arduino Micro (9600 baud, never change baud rate)
 - `SELECT_VALVE_PORT` — IDEX MXsII selector valve (19200 baud, serial)
 - `THERMO_PLATE_PORT` — ThermoPlate via Modbus RTU (9600 baud)
