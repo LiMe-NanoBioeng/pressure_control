@@ -52,6 +52,12 @@ class config:
         # Water sensor: set WATER_SENSOR=True to enable monitoring on WaterSensorCh
         self.WATER_SENSOR = True
         self.WaterSensorCh = 8
+        # Default water-sensor watchdog, active during every sequence unless the
+        # sequence file overrides it with an '<a|l><value>AI8,<duration>s' header:
+        # abort if the raw reading stays above WATER_SENSOR_THRESHOLD for more
+        # than WATER_SENSOR_ABORT_S seconds. Set WATER_SENSOR_ABORT_S=None to disable.
+        self.WATER_SENSOR_THRESHOLD = 0
+        self.WATER_SENSOR_ABORT_S = 300
 
         # Pressure regulator type (you can also change it in GUI)
         # 0=ITV0010

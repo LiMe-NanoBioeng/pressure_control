@@ -23,6 +23,8 @@ import threading
 import ctypes
 from collections import deque
 from config import config
+import priming_report
+import seq_review
 conf=config()
 
 # Prevent Windows from sleeping or auto-restarting for updates while running
@@ -144,15 +146,18 @@ class MainWindow(QtWidgets.QMainWindow):
         ui.pressure_limit_duration_s = None
         ui.pressure_limit_since = None     # timestamp pressure first went above threshold, or None
         ui.pressure_limit_notified = False # guards against log spam in 'l' mode
-        ui.ai8_limit_mode = None           # 'a'=abort, 'l'=log-only; None = disabled
-        ui.ai8_limit_value = None          # raw AI8 threshold
-        ui.ai8_limit_duration_s = None
+        self._set_default_ai8_limit()      # ai8_limit_mode/_value/_duration_s from config
         ui.ai8_limit_since = None          # timestamp AI8 first exceeded threshold, or None
         ui.ai8_limit_notified = False
+        ui.last_ai8 = -1.0                 # latest raw water-sensor reading; -1 = no sensor / no reading yet
         ui.log_filepath = None # text mirror of the on-screen log, set per RunSequence() call
         ui.seq_file_name = ''  # basename of the loaded sequence file, set by openSeqFile()
         ui.seq_file_path = ''  # full path of the loaded sequence file, set by openSeqFile()
         ui.slack_mention_user_id = '' # optional Slack user ID header line, set by openSeqFile()
+        ui.priming_report = False # 'report' header line: run priming_report at sequence end/abort
+        ui.seq_header_lines = []  # (file line no, text) of the header lines, for seq_review
+        ui.seq_row_lines = []     # file line no of each table row, for seq_review
+        ui.seq_review_text = ''   # seq_review line-by-line text, written to the run's log
         ui.send_step_image = False # per-step opt-in for a Slack screenshot, set by read_seq_commands()
         ui.slack_thread_ts = None # parent message ts for this run's Slack thread, set by RunSequence()
         ui.number_of_commands = 0 # number of commands; re-set to 0 again below in its original spot
@@ -359,13 +364,23 @@ class MainWindow(QtWidgets.QMainWindow):
                             self._grab_window_png(), f"step_{ui.command}.png", ui.slack_thread_ts,
                             f"Step {ui.command}/{ui.number_of_commands} complete")
                 starting_text = ui.tableWidget.item(ui.command, 0).text().strip()
+                try:
+                    mode, valve, valve_num, pressure, duration,volume = self.read_seq_commands(
+                        ui.command)
+                except Exception as e:
+                    # abort instead of raising: ui.command wouldn't advance and
+                    # every 30 ms tick would re-log this step change (and flood Slack)
+                    reason = (f"Step {ui.command + 1}/{ui.number_of_commands} cannot be read: "
+                              f"'{starting_text}' ({type(e).__name__}: {e})")
+                    self.log_message(f"*** {reason}")
+                    self.abort_program()
+                    QtWidgets.QMessageBox.critical(self, "Sequence aborted", reason)
+                    return
                 remaining_s = self._estimate_remaining_time_s(ui.command)
                 self.log_message(
                     f"[START] Step {ui.command + 1}/{ui.number_of_commands} starting: {starting_text} "
                     f"| est. remaining: {self._format_duration(remaining_s)}"
                 )
-                mode, valve, valve_num, pressure, duration,volume = self.read_seq_commands(
-                    ui.command)
                 ui.current_valve=valve
                 ui.current_valve_num=valve_num
                 ui.current_pressure=pressure # pressure/flow rate
@@ -476,6 +491,7 @@ class MainWindow(QtWidgets.QMainWindow):
                 ui.lcdSeqNumber.display(ui.number_of_commands)
                 time.sleep(1)
                 self.worker.resume()
+                self._post_priming_report()
 
     def _check_flow_stability(self):
         """Opt-in watchdog for closed-loop ('u' mode) steps: see the stability
@@ -578,6 +594,20 @@ class MainWindow(QtWidgets.QMainWindow):
         else:
             ui.pressure_limit_since = None
             ui.pressure_limit_notified = False
+
+    @staticmethod
+    def _set_default_ai8_limit():
+        """Water-sensor watchdog defaults from config (abort if AI8 stays above
+        WATER_SENSOR_THRESHOLD for WATER_SENSOR_ABORT_S). An AI8 header line
+        in the sequence file overrides this (see openSeqFile)."""
+        if conf.WATER_SENSOR and conf.WATER_SENSOR_ABORT_S is not None:
+            ui.ai8_limit_mode = 'a'
+            ui.ai8_limit_value = float(conf.WATER_SENSOR_THRESHOLD)
+            ui.ai8_limit_duration_s = float(conf.WATER_SENSOR_ABORT_S)
+        else:
+            ui.ai8_limit_mode = None           # 'a'=abort, 'l'=log-only; None = disabled
+            ui.ai8_limit_value = None          # raw AI8 threshold
+            ui.ai8_limit_duration_s = None
 
     def _check_ai8_limit(self, value):
         if ui.number_of_commands == 0 or ui.ai8_limit_mode not in ('a', 'l'):
@@ -1084,6 +1114,7 @@ class MainWindow(QtWidgets.QMainWindow):
         ui.reg = index
 
     def _on_ai8(self, value):
+        ui.last_ai8 = value
         self.setWindowTitle(f'MiSA   |   AI8 = {value:g}')
         self._check_ai8_limit(value)
 
@@ -1134,7 +1165,8 @@ class MainWindow(QtWidgets.QMainWindow):
                         q = float(f)*(ui.dt[-1])/60
                     ui.q.append(q)
 
-                    c_row = np.array([round(ui.dt[-1], 6)] + list(c) + [float(f), float(q), float(temp), float(ui.current_valve_num)])
+                    c_row = np.array([round(ui.dt[-1], 6)] + list(c) + [float(f), float(q), float(temp), float(ui.current_valve_num), float(ui.last_ai8),
+                                      float(ui.command if ui.number_of_commands else 0), float(target)])
                     if arduino_time - ui.t - ui._last_graph_update >= 1.0:
                         self.draw_graph()
                         ui._last_graph_update = arduino_time - ui.t
@@ -1152,7 +1184,12 @@ class MainWindow(QtWidgets.QMainWindow):
                     ui.target_flow = [target]
                     ui._last_graph_update = 0.0
                     file = open(ui.Filename, 'w')
-                    c_row = np.array([0.0] + list(c) + [float(f), 0.0, float(temp), float(ui.current_valve_num)])
+                    header = (['time_s'] + [f'pressure_ch{k + 1}_kPa' for k in range(len(c))]
+                              + ['flow_rate', 'volume_uL', 'temperature', 'valve_num',
+                                 f'water_sensor_AI{conf.WaterSensorCh}', 'step', 'target_flow'])
+                    file.write(','.join(header) + ',\n')  # same trailing comma as data rows
+                    c_row = np.array([0.0] + list(c) + [float(f), 0.0, float(temp), float(ui.current_valve_num), float(ui.last_ai8),
+                                      float(ui.command if ui.number_of_commands else 0), float(target)])
 
                 ui.count = ui.count + 1
 
@@ -1174,63 +1211,65 @@ class MainWindow(QtWidgets.QMainWindow):
                 self.SequenceControlTime()
 
 
-    def _validate_sequence(self):
-        bad = []
-        for row in range(ui.tableWidget.rowCount()):
-            item = ui.tableWidget.item(row, 0)
-            if item is None:
-                continue
-            text = item.text().strip()
-            if not text:
-                continue
-            parts = [p.strip() for p in text.split(',')]
-            if parts and parts[-1].lower() == 'img':
-                parts = parts[:-1]
-            if len(parts) < 3:
-                bad.append((row + 1, text, "fewer than 3 fields"))
-                continue
-            terminal = parts[2].rstrip()
-            if not terminal or terminal[-1] not in ('s', 'u'):
-                unit = f"'{terminal[-1]}'" if terminal else "(empty)"
-                bad.append((row + 1, text, f"stop condition ends with {unit} — expected 's' or 'u'"))
-        if bad:
-            lines = "\n".join(f"  Line {n}: {reason}\n    → {txt}" for n, txt, reason in bad)
-            QtWidgets.QMessageBox.critical(
-                self, "Sequence validation failed",
-                f"The following steps have an invalid stop condition:\n\n{lines}\n\n"
-                "Sequence will not start.")
-            return False
+    def _review_loaded_sequence(self):
+        """Runs seq_review on the loaded header lines + table rows, labelled
+        with the file's line numbers (table row numbers if rows were
+        added/removed in the table). Returns (records, issues, where)."""
+        rows = [ui.tableWidget.item(r, 0) for r in range(ui.tableWidget.rowCount())]
+        texts = [item.text() if item is not None else '' for item in rows]
+        if len(ui.seq_row_lines) == len(texts):
+            lines = list(ui.seq_header_lines) + list(zip(ui.seq_row_lines, texts))
+            where = f"in {ui.seq_file_name}"
+        else:
+            lines = list(enumerate(texts, 1))
+            where = "(numbers are table rows -- the table was edited after loading)"
+        records, issues = seq_review.review_all(lines, {
+            'thermo_plate': bool(ui.UseThermoPlate),
+            'mda_file': self.MDA_file_path is not None})
+        empty = [n for n, t in lines[len(lines) - len(texts):] if not t.strip()]
+        issues += [(n, seq_review.ERROR, '', "empty step row") for n in empty]
+        return records, issues, where
 
-        # Warn if the last step has a non-zero setpoint (no explicit valve-close step).
-        last_pressure = None
-        for row in range(ui.tableWidget.rowCount() - 1, -1, -1):
-            item = ui.tableWidget.item(row, 0)
-            if item is None:
-                continue
-            text = item.text().strip()
-            if not text:
-                continue
-            parts = [p.strip() for p in text.split(',')]
-            if parts and parts[-1].lower() == 'img':
-                parts = parts[:-1]
-            if len(parts) >= 2:
-                try:
-                    last_pressure = float(parts[1][:-1])
-                except (ValueError, IndexError):
-                    pass
-            break
-        if last_pressure is not None and last_pressure != 0:
-            reply = QtWidgets.QMessageBox.question(
-                self, "No closing step at end of sequence",
-                f"The last step has a non-zero setpoint ({last_pressure:g}).\n\n"
-                "All valves will be closed automatically when the sequence completes, "
-                "but consider adding an explicit closing step (e.g. 'P0X,0u,0s') "
-                "at the end of the file to make the intent clear.\n\n"
-                "Start the sequence anyway?",
-                QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No,
-                QtWidgets.QMessageBox.Yes)
-            if reply == QtWidgets.QMessageBox.No:
-                return False
+    def _show_sequence_review(self):
+        """Called when a sequence file is loaded: prints every line with how
+        it will be run and OK/problems to the on-screen log (reversed, since
+        the log is newest-first), keeps the text for the run's log file, and
+        pops up the errors and warnings. Errors also block Run
+        (_validate_sequence)."""
+        records, issues, where = self._review_loaded_sequence()
+        ui.seq_review_text = (f"Sequence review {where}:\n"
+                              + seq_review.format_all(records, issues))
+        for line in reversed(ui.seq_review_text.splitlines()):
+            print(line)
+        errors = [i for i in issues if i[1] == seq_review.ERROR]
+        warnings = [i for i in issues if i[1] == seq_review.WARNING]
+        if errors:
+            QtWidgets.QMessageBox.critical(
+                self, "Sequence file has errors",
+                f"Errors {where}:\n\n{seq_review.format_issues(errors)}\n\n"
+                + (f"Warnings:\n\n{seq_review.format_issues(warnings)}\n\n" if warnings else "")
+                + "Run is blocked until the file is fixed and reopened. "
+                  "The full line-by-line review is in the log.")
+        elif warnings:
+            QtWidgets.QMessageBox.warning(
+                self, "Sequence file warnings",
+                f"Warnings {where}:\n\n{seq_review.format_issues(warnings)}\n\n"
+                "Run is allowed. The full line-by-line review is in the log.")
+
+    def _validate_sequence(self):
+        """Run-time guard: re-reviews the table (it can be edited after
+        loading) and refuses to start on errors, since a step that can't be
+        read would fail mid-run. The full review is shown at load time."""
+        records, issues, where = self._review_loaded_sequence()
+        errors = [i for i in issues if i[1] == seq_review.ERROR]
+        if errors:
+            QtWidgets.QMessageBox.critical(
+                self, "Sequence file has errors",
+                f"Errors {where}:\n\n{seq_review.format_issues(errors)}\n\n"
+                "Fix the file, reopen it and press Run again. Sequence will not start.")
+            return False
+        ui.seq_review_text = (f"Sequence review {where}:\n"
+                              + seq_review.format_all(records, issues))
         return True
 
     def RunSequence(self):
@@ -1263,6 +1302,20 @@ class MainWindow(QtWidgets.QMainWindow):
         if error:
             self.log_message(f"Could not write log next to the exp file ({error}); logging to {path} instead")
         self.log_message(f"Sequence started. Logging to {path}")
+        if ui.seq_file_path:
+            self.log_message(f"Sequence file: {ui.seq_file_path}")
+        # the line-by-line review goes to the log file only: one Slack post
+        # per line would hit Slack's rate limit
+        for line in ui.seq_review_text.splitlines():
+            self._write_log_file(line)
+        if ui.priming_report:
+            # flow_history keys on this line to keep fill steps out of the history
+            self.log_message("Priming report enabled for this run")
+        if ui.ai8_limit_mode in ('a', 'l'):
+            self.log_message(
+                f"Water sensor AI8 limit ({'abort' if ui.ai8_limit_mode == 'a' else 'log only'}): "
+                f">{ui.ai8_limit_value:g} for {ui.ai8_limit_duration_s:.0f}s"
+            )
 
     def openSeqFile(self):
         iDir = os.path.abspath(os.path.dirname(__file__))
@@ -1276,6 +1329,7 @@ class MainWindow(QtWidgets.QMainWindow):
         f = open(file_name, 'r')
         lines = list(f)
         f.close()
+        all_lines = lines
 
         # optional leading header lines, in any order, each consumed and not
         # shown as a step. Stops at the first line matching neither pattern.
@@ -1289,12 +1343,18 @@ class MainWindow(QtWidgets.QMainWindow):
         ui.pressure_limit_mode = None
         ui.pressure_limit_kpa = None
         ui.pressure_limit_duration_s = None
-        ui.ai8_limit_mode = None
-        ui.ai8_limit_value = None
-        ui.ai8_limit_duration_s = None
+        self._set_default_ai8_limit()
         ui.slack_mention_user_id = ''
+        ui.priming_report = False
         while lines:
             candidate = lines[0].strip()
+            #   report -- analyze the exp CSV with priming_report at the end
+            #     of the sequence (or on abort) and post the result.
+            if candidate == 'report':
+                ui.priming_report = True
+                lines = lines[1:]
+                self.log_message("Priming report will be generated at the end of the sequence")
+                continue
             if candidate[:1] in ('a', 'l') and 'kPa' in candidate:
                 letter, rest = candidate[0], candidate[1:]
                 try:
@@ -1312,15 +1372,19 @@ class MainWindow(QtWidgets.QMainWindow):
                         continue
                 except ValueError:
                     pass  # not a valid header; fall through
+            #   <a|l><threshold>AI8[,<duration>s] -- water-sensor limit, overrides
+            #     the config default (duration falls back to WATER_SENSOR_ABORT_S,
+            #     or 300s if that is None), e.g. 'a50AI8' or 'a50AI8,120s'.
             if candidate[:1] in ('a', 'l') and 'AI8' in candidate:
                 letter, rest = candidate[0], candidate[1:]
                 try:
-                    value_part, dur_part = rest.split(',', 1)
-                    dur_part = dur_part.strip()
-                    if value_part.endswith('AI8') and dur_part.endswith('s'):
+                    value_part, _, dur_part = rest.partition(',')
+                    value_part, dur_part = value_part.strip(), dur_part.strip()
+                    if value_part.endswith('AI8') and (not dur_part or dur_part.endswith('s')):
                         ui.ai8_limit_mode = letter
                         ui.ai8_limit_value = float(value_part[:-3])
-                        ui.ai8_limit_duration_s = float(dur_part[:-1])
+                        ui.ai8_limit_duration_s = (float(dur_part[:-1]) if dur_part
+                                                   else float(conf.WATER_SENSOR_ABORT_S or 300))
                         lines = lines[1:]
                         self.log_message(
                             f"AI8 limit ({'abort' if letter == 'a' else 'log only'}): "
@@ -1344,15 +1408,21 @@ class MainWindow(QtWidgets.QMainWindow):
         ui.tableWidget.setWordWrap(True)
         rowPosition = 0
         ui.tableWidget.setRowCount(0)
-        for x in lines:
+        # file line numbers, for seq_review messages at Run
+        first_step_line = len(all_lines) - len(lines) + 1
+        ui.seq_header_lines = list(enumerate(all_lines[:first_step_line - 1], 1))
+        ui.seq_row_lines = []
+        for n, x in enumerate(lines, first_step_line):
             if not x.strip():
                 continue
+            ui.seq_row_lines.append(n)
             ui.tableWidget.insertRow(rowPosition)
             item = QtWidgets.QTableWidgetItem(x)
             item.setToolTip(x)
             ui.tableWidget.setItem(rowPosition, 0, item)
             rowPosition += 1
         ui.tableWidget.resizeRowsToContents()
+        self._show_sequence_review()
 
     def openLogFile(self):
         file_name, _ = QtWidgets.QFileDialog.getOpenFileName(
@@ -1364,6 +1434,7 @@ class MainWindow(QtWidgets.QMainWindow):
             data = np.genfromtxt(file_name, delimiter=',')
             if data.ndim == 1:
                 data = data[np.newaxis, :]
+            data = data[~np.all(np.isnan(data), axis=1)]  # drop the column-name header row
             if np.all(np.isnan(data[:, -1])):  # strip trailing NaN from trailing comma
                 data = data[:, :-1]
             self.draw_log_graph(data)
@@ -1571,6 +1642,7 @@ class MainWindow(QtWidgets.QMainWindow):
             self._grab_window_png(), "abort.png", ui.slack_thread_ts, "Sequence aborted")
         if self._acq_running:
             self._acq_running = False
+        was_running = ui.number_of_commands != 0
         ui.number_of_commands = 0
         ui.lcdSeqNumber.display(0)
         Kp, Ki, Kd = ui.last_pid
@@ -1580,6 +1652,28 @@ class MainWindow(QtWidgets.QMainWindow):
         self.open_single_valve(-1)
         if ui.save:
             ui.save = False
+        if was_running:
+            self._post_priming_report()
+
+    def _post_priming_report(self):
+        """Runs priming_report on this run's exp CSV when the sequence file
+        had a 'report' header line. Report-only: never aborts anything."""
+        if not ui.priming_report:
+            return
+        if not ui.Filename.strip() or not os.path.exists(ui.Filename):
+            self.log_message("Priming report skipped: no data was recorded (press Record before Run)")
+            return
+        try:
+            steps = [ui.tableWidget.item(r, 0).text() for r in range(ui.tableWidget.rowCount())
+                     if ui.tableWidget.item(r, 0) is not None]
+            lines, _ = priming_report.analyze(ui.Filename, steps)
+        except Exception as e:
+            self.log_message(f"Priming report failed: {e}")
+            return
+        text = "\n".join(lines)
+        print("\n".join(reversed(lines)))  # on-screen log is newest-first; keep the block readable
+        self._write_log_file(text)
+        self._notify_slack(text)
 
 if __name__ == "__main__":
     app = QtWidgets.QApplication(sys.argv)

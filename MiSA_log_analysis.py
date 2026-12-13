@@ -2,8 +2,11 @@
 """
 Batch analysis of droplet-formation / pressure-control logs.
 
-Each log is a header-less CSV with a trailing comma on every line, written by
-the PyQt control software. Column order (per saved row):
+Each log is a CSV with a trailing comma on every line, written by the PyQt
+control software. Newer logs start with a header row (time_s,
+pressure_ch1_kPa, ..., flow_rate, volume_uL, temperature, valve_num,
+water_sensor_AI8) and are read by name. Older header-less logs use this
+column order (per saved row):
     0: dt           elapsed time since acquisition start [s]
     1: pressure1    pressure ch1 [kPa]
     2: pressure2    pressure ch2 [kPa]
@@ -103,10 +106,23 @@ def load_log(path):
     The trailing comma produces an extra empty column, which is dropped.
     Values that fail to parse as numbers become NaN.
     """
-    df = pd.read_csv(path, header=None)
-    # keep only the first 6 data columns (drop trailing-comma empty column, etc.)
-    df = df.iloc[:, :len(COLUMNS)].copy()
-    df.columns = COLUMNS[:df.shape[1]]
+    with open(path, "r") as fh:
+        first = fh.readline()
+    if first.startswith("time_s"):
+        # newer logs: header row of named columns (variable pressure-channel
+        # count, plus valve_num and water_sensor_AI<ch>)
+        df = pd.read_csv(path)
+        df = df.loc[:, ~df.columns.str.startswith("Unnamed")].copy()
+        pressure_cols = [c for c in df.columns if c.startswith("pressure_ch")]
+        rename = {"time_s": "dt", "flow_rate": "flowrate", "volume_uL": "volume"}
+        rename.update({c: "pressure%d" % (k + 1) for k, c in enumerate(pressure_cols)})
+        rename.update({c: "water_sensor" for c in df.columns if c.startswith("water_sensor")})
+        df = df.rename(columns=rename)
+    else:
+        df = pd.read_csv(path, header=None)
+        # keep only the first 6 data columns (drop trailing-comma empty column, etc.)
+        df = df.iloc[:, :len(COLUMNS)].copy()
+        df.columns = COLUMNS[:df.shape[1]]
     # coerce to numeric, drop fully-empty rows
     for col in df.columns:
         df[col] = pd.to_numeric(df[col], errors="coerce")
